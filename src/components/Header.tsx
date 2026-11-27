@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { LANGS, LANG_LABEL, LANG_SHORT, href, useAnchors, useCommon, useLang, usePage } from "@/i18n";
 import { WA_HELLO, waLink } from "@/lib/site";
-import Mariposas from "./Mariposas";
 
 /**
  * Cabecera fija con el logo en el centro y las secciones a los lados (como la referencia).
@@ -60,12 +59,7 @@ const Header = () => {
     </div>
   );
 
-  // Páginas con foto oscura arriba: mariposas claras; en el resto, violetas
-  const darkTop = page === "home" || page === "masajes" || page === "holisticas" || page === "retiros";
-
   return (
-    <>
-    <Mariposas tone={darkTop ? "clara" : "violeta"} />
     <header className="sticky top-0 z-30 border-b border-lavender-line bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/85">
       {/* Escritorio: secciones · logo · secciones */}
       <div className="wrap hidden grid-cols-[1fr_auto_1fr] items-center gap-8 py-2 xl:grid">
@@ -136,7 +130,6 @@ const Header = () => {
         </nav>
       </div>
     </header>
-    </>
   );
 };
 
