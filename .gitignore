@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.vite
+
+# Cloudflare (wrangler) local
+.wrangler
+
+# Skills de diseño: se restauran con `npx skills experimental_install` (ver skills-lock.json)
+.claude/skills
+.agents
+.taste-skill

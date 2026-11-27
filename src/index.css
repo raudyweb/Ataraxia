@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Que la cabecera fija no tape el título al saltar a una sección */
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Nada se mueve de lado en el móvil */
+  html,
+  body {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-cream font-body text-[17px] leading-relaxed text-violet-text antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium text-violet-ink;
+  }
+  a {
+    @apply text-violet transition-colors hover:text-violet-deep;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-violet;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1160px] px-6;
+  }
+  .eyebrow {
+    @apply mb-2 text-sm uppercase tracking-[0.14em] text-violet;
+  }
+  .h2 {
+    @apply text-[2.15rem] leading-[1.1] md:text-[3.1rem];
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 py-3 text-center font-medium no-underline transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-violet text-cream hover:bg-violet-deep hover:text-cream;
+  }
+  .btn-outline {
+    @apply btn border-[1.5px] border-violet text-violet hover:bg-violet hover:text-cream;
+  }
+  .card {
+    @apply rounded-[20px] border border-lavender-line bg-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
