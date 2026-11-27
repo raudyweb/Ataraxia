@@ -8,7 +8,7 @@ import type { Lang } from "@/i18n";
  * TODO: cuando el dominio centrodeterapiasataraxia.com apunte a Cloudflare, cambiar DEFAULT_SITE_URL
  * (o definir VITE_SITE_URL en Cloudflare) y volver a publicar.
  */
-export const DEFAULT_SITE_URL = "https://ataraxia.pages.dev";
+export const DEFAULT_SITE_URL = "https://ataraxia-4be.pages.dev";
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
 
 export const SITE_NAME = "Ataraxia";
