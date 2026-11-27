@@ -27,7 +27,7 @@ export const LEGAL: Record<LegalDoc, Record<"es" | "ca", Doc>> = {
         {
           h: "2. Objeto",
           p: [
-            "Esta web informa sobre Ataraxia, centro de terapias alternativas en Sant Boi de Llobregat: terapias, retiros, talleres, alquiler de salas, horario y ubicación. No se venden productos ni servicios a través de esta web; las citas se piden por WhatsApp o por teléfono.",
+            "Esta web informa sobre Ataraxia, centro de terapias alternativas en Sant Boi de Llobregat: terapias, retiros, talleres, horario y ubicación. No se venden productos ni servicios a través de esta web; las citas se piden por WhatsApp o por teléfono.",
           ],
         },
         {
@@ -74,7 +74,7 @@ export const LEGAL: Record<LegalDoc, Record<"es" | "ca", Doc>> = {
         {
           h: "2. Objecte",
           p: [
-            "Aquest web informa sobre Ataraxia, centre de teràpies alternatives a Sant Boi de Llobregat: teràpies, recessos, tallers, lloguer de sales, horari i ubicació. No es venen productes ni serveis a través d'aquest web; les cites es demanen per WhatsApp o per telèfon.",
+            "Aquest web informa sobre Ataraxia, centre de teràpies alternatives a Sant Boi de Llobregat: teràpies, recessos, tallers, horari i ubicació. No es venen productes ni serveis a través d'aquest web; les cites es demanen per WhatsApp o per telèfon.",
           ],
         },
         {
@@ -128,7 +128,7 @@ export const LEGAL: Record<LegalDoc, Record<"es" | "ca", Doc>> = {
         {
           h: "3. Finalidad y base legal",
           p: [
-            "Usamos tus datos para responder a tus consultas y gestionar citas, reservas de talleres o alquiler de salas. La base legal es tu consentimiento al contactarnos y, en su caso, la gestión de la relación que nos pidas.",
+            "Usamos tus datos para responder a tus consultas y gestionar citas y reservas de talleres. La base legal es tu consentimiento al contactarnos y, en su caso, la gestión de la relación que nos pidas.",
           ],
         },
         {
@@ -166,7 +166,7 @@ export const LEGAL: Record<LegalDoc, Record<"es" | "ca", Doc>> = {
         {
           h: "3. Finalitat i base legal",
           p: [
-            "Fem servir les teves dades per respondre les teves consultes i gestionar cites, reserves de tallers o lloguer de sales. La base legal és el teu consentiment en contactar-nos i, si escau, la gestió de la relació que ens demanis.",
+            "Fem servir les teves dades per respondre les teves consultes i gestionar cites i reserves de tallers. La base legal és el teu consentiment en contactar-nos i, si escau, la gestió de la relació que ens demanis.",
           ],
         },
         {
@@ -195,7 +195,9 @@ export const LEGAL: Record<LegalDoc, Record<"es" | "ca", Doc>> = {
       sections: [
         {
           h: "1. Cookies de esta web",
-          p: ["Esta web no instala cookies propias, ni de análisis ni de publicidad. Las fuentes y las imágenes se sirven desde nuestro propio alojamiento."],
+          p: ["Esta web no instala cookies propias, ni de análisis ni de publicidad. Las fuentes y el logotipo se sirven desde nuestro propio alojamiento.",
+            // TODO: quitar esta frase cuando todas las fotos sean propias (ver src/config/fotos.ts)
+            "De momento, algunas fotografías se cargan desde el servicio de imágenes Unsplash (images.unsplash.com), que recibe la dirección IP de tu navegador para enviarlas."],
         },
         {
           h: "2. Cookies de terceros",
@@ -220,7 +222,9 @@ export const LEGAL: Record<LegalDoc, Record<"es" | "ca", Doc>> = {
       sections: [
         {
           h: "1. Galetes d'aquest web",
-          p: ["Aquest web no instal·la galetes pròpies, ni d'anàlisi ni de publicitat. Les fonts i les imatges se serveixen des del nostre propi allotjament."],
+          p: ["Aquest web no instal·la galetes pròpies, ni d'anàlisi ni de publicitat. Les fonts i el logotip se serveixen des del nostre propi allotjament.",
+            // TODO: treure aquesta frase quan totes les fotos siguin pròpies (vegeu src/config/fotos.ts)
+            "De moment, algunes fotografies es carreguen des del servei d'imatges Unsplash (images.unsplash.com), que rep l'adreça IP del teu navegador per enviar-les."],
         },
         {
           h: "2. Galetes de tercers",

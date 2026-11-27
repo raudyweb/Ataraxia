@@ -25,15 +25,15 @@ const Header = () => {
   }, [open]);
 
   const left = [
-    { label: c.therapies, to: href("home", lang, a.therapies) },
-    { label: c.workshops, to: href("home", lang, a.workshops) },
-    { label: c.rooms, to: href("home", lang, a.rooms) },
+    { label: c.masajes, to: href("masajes", lang) },
+    { label: c.holisticas, to: href("holisticas", lang) },
+    { label: c.retiros, to: href("retiros", lang) },
   ];
   const right = [
     { label: c.about, to: href("home", lang, a.about) },
     { label: c.hours, to: href("home", lang, a.visit) },
   ];
-  const navLink = "font-body text-[12px] font-medium uppercase tracking-[0.16em] text-violet no-underline hover:text-violet-deep";
+  const navLink = "whitespace-nowrap font-body text-[12px] font-medium uppercase tracking-[0.14em] text-violet no-underline hover:text-violet-deep";
 
   const LangSwitch = ({ className = "" }: { className?: string }) => (
     <div className={`flex items-center text-[12px] tracking-[0.12em] ${className}`} aria-label={c.language}>
@@ -62,8 +62,8 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-30 border-b border-lavender-line bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/85">
       {/* Escritorio: secciones · logo · secciones */}
-      <div className="wrap hidden grid-cols-[1fr_auto_1fr] items-center gap-8 py-2 lg:grid">
-        <nav className="flex items-center justify-start gap-8" aria-label="Principal">
+      <div className="wrap hidden grid-cols-[1fr_auto_1fr] items-center gap-8 py-2 xl:grid">
+        <nav className="flex items-center justify-start gap-7" aria-label="Principal">
           {left.map((l) => (
             <Link key={l.to} to={l.to} className={navLink}>
               {l.label}
@@ -71,7 +71,7 @@ const Header = () => {
           ))}
         </nav>
         <Link to={href("home", lang)} aria-label={c.goHome}>
-          <img src="/logo.png" alt="Ataraxia, Centre de Teràpies Alternatives" width={610} height={315} className="h-[58px] w-auto" />
+          <img src="/logo.png" alt="Ataraxia, Centre de Teràpies Alternatives" width={480} height={221} className="h-[60px] w-auto" />
         </Link>
         <nav className="flex items-center justify-end gap-7" aria-label="Secundaria">
           {right.map((l) => (
@@ -86,11 +86,15 @@ const Header = () => {
         </nav>
       </div>
 
-      {/* Móvil y tablet */}
-      <div className="wrap flex items-center justify-between py-2 lg:hidden">
+      {/* Móvil, tablet y portátil pequeño */}
+      <div className="wrap flex items-center justify-between gap-4 py-2 xl:hidden">
         <Link to={href("home", lang)} aria-label={c.goHome} onClick={() => setOpen(false)}>
-          <img src="/logo.png" alt="Ataraxia, Centre de Teràpies Alternatives" width={610} height={315} className="h-[50px] w-auto" />
+          <img src="/logo.png" alt="Ataraxia, Centre de Teràpies Alternatives" width={480} height={221} className="h-[50px] w-auto" />
         </Link>
+        <div className="flex items-center gap-2">
+        <a href={waLink(WA_HELLO[lang])} className="btn-outline hidden min-h-[40px] px-4 py-2 sm:inline-flex">
+          {c.book}
+        </a>
         <button
           type="button"
           className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-violet-ink"
@@ -101,10 +105,11 @@ const Header = () => {
         >
           {open ? <X size={24} strokeWidth={1.25} /> : <Menu size={24} strokeWidth={1.25} />}
         </button>
+        </div>
       </div>
 
       {/* Menú móvil: se despliega bajo la cabecera, sin salirse de la pantalla */}
-      <div id="menu-movil" hidden={!open} className="border-t border-lavender-line bg-cream lg:hidden">
+      <div id="menu-movil" hidden={!open} className="border-t border-lavender-line bg-cream xl:hidden">
         <nav className="wrap flex flex-col py-3" aria-label="Principal">
           {[...left, ...right].map((l) => (
             <Link

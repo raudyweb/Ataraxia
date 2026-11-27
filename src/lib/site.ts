@@ -73,7 +73,7 @@ export const businessSchema = {
   image: [abs("/og/ataraxia.jpg")],
   logo: abs("/logo.png"),
   description:
-    "Centro de terapias alternativas en Sant Boi de Llobregat: masajes, reiki, flores de Bach, sonoterapia, retiros, talleres y alquiler de salas.",
+    "Centro de terapias alternativas en Sant Boi de Llobregat: masajes, reiki, flores de Bach, sonoterapia, retiros y talleres.",
   telephone: BUSINESS.phone,
   address,
   hasMap: BUSINESS.maps,
@@ -81,3 +81,10 @@ export const businessSchema = {
   openingHoursSpecification: openingHoursSchema(),
   sameAs: [BUSINESS.instagram, BUSINESS.facebook],
 };
+
+/** Migas de pan para Google: Ataraxia › Masajes. */
+export const breadcrumb = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path) })),
+});

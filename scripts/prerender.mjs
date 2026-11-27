@@ -16,7 +16,7 @@ const dist = path.join(root, "dist");
 const { render, ROUTES, LANGS, href, LEGAL_PAGES, SITE_URL } = await import(pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href);
 
 // Páginas públicas en los dos idiomas (+ la 404). "/" → index.html, "/ca" → ca.html, "/ca/avis-legal" → ca/avis-legal.html
-const PRIORITY = { home: "1.0" };
+const PRIORITY = { home: "1.0", masajes: "0.9", holisticas: "0.9", retiros: "0.8" };
 const routes = [
   ...ROUTES.map((r) => ({
     ...r,

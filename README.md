@@ -12,9 +12,9 @@ Web de Ataraxia hecha por Raudy Web. Vite + React + TypeScript + Tailwind, con p
 |---|---|
 | URL pública, teléfono, WhatsApp, dirección, redes, nota de Google | `src/lib/site.ts` |
 | Horario | `src/lib/hours.ts` |
-| Terapias (texto, duración, precio) | `src/config/terapias.ts` |
-| Retiros y talleres (fechas) | `src/config/talleres.ts` |
-| Salas (precio, fotos) | `src/config/salas.ts` |
+| Terapias (texto, foto, duración, precio) | `src/config/terapias.ts` |
+| Retiros y talleres (fechas, fotos) | `src/config/talleres.ts` |
+| Fotos (ahora provisionales de Unsplash) | `src/config/fotos.ts` |
 | Reseñas destacadas | `src/config/resenas.ts` |
 | Datos legales del titular | `src/config/legal.ts` |
 

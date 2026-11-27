@@ -18,7 +18,7 @@ const NotFound = () => {
       <SEO title={`${t.title} | Ataraxia`} description={t.text} noindex />
       <Header />
       <main className="wrap flex min-h-[60vh] flex-col items-center justify-center gap-5 py-24 text-center">
-        <img src="/ornamento.png" alt="" aria-hidden="true" width={190} height={105} className="w-24 opacity-70" />
+        <img src="/ornamento.png" alt="" aria-hidden="true" width={102} height={62} className="w-24 opacity-70" />
         <h1 className="text-[2.6rem] leading-tight md:text-[3.5rem]">{t.title}</h1>
         <p>{t.text}</p>
         <Link to={href("home", lang)} className="btn-primary">
