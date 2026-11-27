@@ -71,7 +71,7 @@ export const businessSchema = {
   name: BUSINESS.name,
   url: `${SITE_URL}/`,
   image: [abs("/og/ataraxia.jpg")],
-  logo: abs("/logo.png"),
+  logo: abs("/icon-512.png"),
   description:
     "Centro de terapias alternativas en Sant Boi de Llobregat: masajes, reiki, flores de Bach, sonoterapia, retiros y talleres.",
   telephone: BUSINESS.phone,

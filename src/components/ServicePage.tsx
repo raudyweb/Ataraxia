@@ -6,7 +6,7 @@ import MobileBar from "./MobileBar";
 import SEO from "./SEO";
 import { SERVICES, href, useCommon, useLang, usePick, type ServiceKey } from "@/i18n";
 import { WA_HELLO, breadcrumb, businessSchema, waLink } from "@/lib/site";
-import { FOTOS, imgAt, imgSet, ogImage } from "@/config/fotos";
+import { FOTOS, imgAt, imgSet } from "@/config/fotos";
 
 const T = {
   es: {
@@ -51,7 +51,6 @@ const ServicePage = ({
       <SEO
         title={seoTitle}
         description={seoDescription}
-        image={ogImage(FOTOS[page])}
         jsonLd={[businessSchema, breadcrumb([{ name: "Ataraxia", path: href("home", lang) }, { name: c[page], path: href(page, lang) }])]}
       />
       <Header />

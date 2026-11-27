@@ -17,7 +17,7 @@ type SEOProps = {
 const SEO = ({
   title,
   description,
-  image = "/og/ataraxia.jpg",
+  image,
   imageAlt = "Ataraxia, Centre de Teràpies Alternatives, Sant Boi de Llobregat",
   jsonLd,
   noindex = false,
@@ -27,7 +27,8 @@ const SEO = ({
   const real = page === "notFound" ? null : page;
   const indexable = !noindex && real !== null;
   const url = real ? abs(href(real, lang)) : abs("/404");
-  const img = abs(image);
+  // Imagen al compartir el enlace: foto del centro con el logo (con el texto en el idioma de la página)
+  const img = abs(image ?? (lang === "ca" ? "/og/ataraxia-ca.jpg" : "/og/ataraxia.jpg"));
   const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
