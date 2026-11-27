@@ -20,16 +20,16 @@ const Regalo = () => {
   const t = usePick()(T);
   const a = useAnchors();
   return (
-    <section id={a.gift} className="bg-lavender-mid py-16 md:py-20">
+    <section id={a.gift} className="bg-violet-deep py-16 text-cream md:py-20">
       <div className="wrap flex flex-wrap items-center justify-between gap-7">
         <div className="flex min-w-0 flex-[1_1_420px] items-center gap-6">
-          <img src="/ornamento.png" alt="" aria-hidden="true" width={190} height={105} className="hidden w-[88px] shrink-0 sm:block" />
+          <img src="/ornamento-claro.png" alt="" aria-hidden="true" width={190} height={105} className="hidden w-[88px] shrink-0 sm:block" />
           <div>
-            <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.title}</h2>
-            <p className="mt-2">{t.text}</p>
+            <h2 className="caps text-[1.9rem] leading-[1.1] text-cream md:text-[2.5rem]">{t.title}</h2>
+            <p className="mt-2 text-cream/85">{t.text}</p>
           </div>
         </div>
-        <a href={waLink(t.msg)} className="btn-primary">
+        <a href={waLink(t.msg)} className="btn-light">
           {t.cta}
         </a>
       </div>

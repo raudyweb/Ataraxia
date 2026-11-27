@@ -6,7 +6,7 @@
   html {
     scroll-behavior: smooth;
     /* Que la cabecera fija no tape el título al saltar a una sección */
-    scroll-padding-top: 96px;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
   }
   /* Nada se mueve de lado en el móvil */
@@ -16,12 +16,12 @@
     overflow-x: clip;
   }
   body {
-    @apply bg-cream font-body text-[17px] leading-relaxed text-violet-text antialiased;
+    @apply bg-cream font-body text-[16.5px] leading-[1.75] text-violet-text antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-medium text-violet-ink;
+    @apply font-display font-normal text-violet-ink;
   }
   a {
     @apply text-violet transition-colors hover:text-violet-deep;
@@ -33,25 +33,40 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1160px] px-6;
+    @apply mx-auto w-full max-w-[1120px] px-6;
   }
+  /* Rótulo pequeño en mayúsculas espaciadas (como "RÄUME FÜR RÜCKVERBINDUNG" de la referencia) */
   .eyebrow {
-    @apply mb-2 text-sm uppercase tracking-[0.14em] text-violet;
+    @apply mb-4 font-body text-[12px] font-medium uppercase tracking-[0.2em] text-violet;
+  }
+  /* Títulos: serif fina en mayúsculas */
+  .caps {
+    @apply font-display font-light uppercase tracking-[0.06em];
   }
   .h2 {
-    @apply text-[2.15rem] leading-[1.1] md:text-[3.1rem];
+    @apply caps text-[2rem] leading-[1.12] md:text-[2.75rem];
   }
+  /* Botones rectos y finos, texto pequeño en mayúsculas */
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 py-3 text-center font-medium no-underline transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.97];
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[2px] px-6 py-2.5 text-center font-body text-[12.5px] font-medium uppercase tracking-[0.16em] no-underline transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.97];
   }
   .btn-primary {
     @apply btn bg-violet text-cream hover:bg-violet-deep hover:text-cream;
   }
   .btn-outline {
-    @apply btn border-[1.5px] border-violet text-violet hover:bg-violet hover:text-cream;
+    @apply btn border border-violet text-violet hover:bg-violet hover:text-cream;
+  }
+  .btn-light {
+    @apply btn border border-cream/90 text-cream hover:bg-cream hover:text-violet-ink;
   }
   .card {
-    @apply rounded-[20px] border border-lavender-line bg-white;
+    @apply rounded-[4px] border border-lavender-line bg-white;
+  }
+}
+
+@media (hover: none) {
+  .btn-outline:hover {
+    @apply bg-transparent text-violet;
   }
 }
 

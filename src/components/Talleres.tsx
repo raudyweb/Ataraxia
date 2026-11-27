@@ -34,31 +34,31 @@ const Talleres = () => {
   const lang = useLang();
   const items = TALLERES.filter((x) => !x.date || x.date >= todayIso());
   return (
-    <section id={a.workshops} className="bg-lavender py-20 md:py-24">
+    <section id={a.workshops} className="bg-lavender py-20 md:py-28">
       <div className="wrap flex flex-wrap items-start gap-12">
         <div className="min-w-0 flex-[1_1_320px]">
           <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="h2">{t.title}</h2>
-          <p className="mt-4">{t.text}</p>
+          <p className="mt-4 text-violet-soft">{t.text}</p>
         </div>
         <div className="flex min-w-0 flex-[2_1_520px] flex-col gap-4">
           {items.map((x, i) => {
             const d = x.date ? new Date(`${x.date}T12:00:00`) : null;
             const month = d ? d.toLocaleDateString(t.locale, { month: "short" }).replace(".", "") : t.soonShort;
             return (
-              <article key={x.id} className="flex flex-wrap items-center gap-5 rounded-[20px] bg-cream p-6">
+              <article key={x.id} className="flex flex-wrap items-center gap-5 rounded-[4px] bg-cream p-6">
                 <div
-                  className={`flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl leading-tight text-cream ${i % 2 ? "bg-violet-deep" : "bg-violet"}`}
+                  className={`flex h-20 w-20 shrink-0 flex-col md:h-24 md:w-24 items-center justify-center rounded-[2px] leading-tight text-cream ${i % 2 ? "bg-violet-deep" : "bg-violet"}`}
                   aria-hidden={!d}
                 >
                   <span className="text-[13px] uppercase tracking-wider">{month}</span>
-                  {d && <span className="font-display text-[2.3rem] leading-none">{d.getDate()}</span>}
+                  {d && <span className="font-display text-[2.4rem] font-light leading-none">{d.getDate()}</span>}
                 </div>
                 <div className="min-w-0 flex-[1_1_220px]">
-                  <h3 className="text-[1.75rem] leading-tight">{x.title[lang]}</h3>
+                  <h3 className="caps text-[1.5rem] leading-tight">{x.title[lang]}</h3>
                   <p className="mt-1 text-violet-soft">{x.details[lang] || t.soon}</p>
                 </div>
-                <a href={waLink(t.msg(x.title[lang]))} className="btn-outline min-h-[44px] px-5 py-2.5">
+                <a href={waLink(t.msg(x.title[lang]))} className="btn-outline">
                   {t.reserve}
                 </a>
               </article>

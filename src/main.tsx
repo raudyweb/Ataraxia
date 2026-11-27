@@ -4,8 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 // Fuentes alojadas en la propia web (sin Google Fonts)
+import "@fontsource/cormorant-garamond/300.css";
+import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/jost/400.css";
 import "@fontsource/jost/500.css";
 import "./index.css";

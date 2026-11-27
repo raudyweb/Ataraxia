@@ -1,5 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Presentacion from "@/components/Presentacion";
+import Propuestas from "@/components/Propuestas";
 import Terapias from "@/components/Terapias";
 import Talleres from "@/components/Talleres";
 import Salas from "@/components/Salas";
@@ -34,11 +36,13 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <Presentacion />
+        <Propuestas />
         <Terapias />
+        <Nosotros />
         <Talleres />
         <Salas />
         <Regalo />
-        <Nosotros />
         <Opiniones />
         <Visita />
       </main>
