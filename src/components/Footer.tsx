@@ -10,7 +10,7 @@ const Footer = () => {
   return (
     <footer className="bg-violet-deep pb-28 pt-14 text-lavender lg:pb-8">
       <div className="wrap flex flex-wrap justify-between gap-8">
-        <img src="/logo-claro.png" alt="Ataraxia" width={610} height={315} className="h-[84px] w-auto" loading="lazy" />
+        <img src="/logo-claro.png" alt="Ataraxia" width={480} height={221} className="h-[84px] w-auto" loading="lazy" />
         <address className="flex flex-col gap-1.5 text-[15px] not-italic">
           <span>{BUSINESS.street}</span>
           <span>

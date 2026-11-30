@@ -1,63 +1,68 @@
-import { useLang, usePick, useAnchors, useCommon } from "@/i18n";
-import { BUSINESS, GOOGLE_RATING, WA_HELLO, telLink, waLink } from "@/lib/site";
-import PhotoSlot from "./PhotoSlot";
+import { useAnchors, useLang, usePick } from "@/i18n";
+import { GOOGLE_RATING, WA_HELLO, waLink } from "@/lib/site";
+import { FOTOS, imgAt, imgSet } from "@/config/fotos";
 
 const T = {
   es: {
-    eyebrow: "Centro de terapias alternativas · Sant Boi de Llobregat",
     // Lema sacado de su Instagram
     title: "Escucha lo que tu cuerpo te pide hoy",
-    text: "Masajes, reiki, flores de Bach y sonoterapia en un espacio tranquilo para parar, respirar y conectar con tu interior.",
+    text: "Masajes y terapias holísticas en Sant Boi para quien busca calma, contacto y un rato para volver a sí.",
+    cta: "Pide tu cita",
+    more: "Ver qué ofrecemos",
     rating: "en Google",
-    readReviews: "Leer opiniones",
-    photo: "sala principal con luz cálida",
-    photoAlt: "Sala principal de Ataraxia",
+    alt: "Manos de terapeuta junto al rostro de una persona tumbada, con luz cálida",
+    pending: "Foto pendiente · portada",
   },
   ca: {
-    eyebrow: "Centre de teràpies alternatives · Sant Boi de Llobregat",
     title: "Escolta el que el teu cos et demana avui",
-    text: "Massatges, reiki, flors de Bach i sonoteràpia en un espai tranquil per aturar-te, respirar i connectar amb el teu interior.",
+    text: "Massatges i teràpies holístiques a Sant Boi per a qui busca calma, contacte i una estona per tornar a si.",
+    cta: "Demana la teva cita",
+    more: "Veure què oferim",
     rating: "a Google",
-    readReviews: "Llegir opinions",
-    photo: "sala principal amb llum càlida",
-    photoAlt: "Sala principal d'Ataraxia",
+    alt: "Mans de terapeuta al costat del rostre d'una persona estirada, amb llum càlida",
+    pending: "Foto pendent · portada",
   },
 };
 
+/** Portada a pantalla completa con el título centrado sobre la foto. Sin foto: fondo violeta oscuro. */
 const Hero = () => {
   const t = usePick()(T);
-  const c = useCommon();
   const a = useAnchors();
   const lang = useLang();
   return (
-    <section className="bg-lavender">
-      <div className="wrap flex flex-wrap items-center gap-10 py-14 md:gap-12 md:py-20">
-        <div className="min-w-0 flex-[1_1_440px]">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h1 className="text-[2.75rem] leading-[1.04] md:text-[4.5rem]">{t.title}</h1>
-          <p className="mb-8 mt-5 max-w-[520px] text-[19px]">{t.text}</p>
-          <div className="flex flex-wrap gap-3">
-            <a href={waLink(WA_HELLO[lang])} className="btn-primary">
-              {c.bookWhatsapp}
-            </a>
-            <a href={telLink} className="btn-outline">
-              {c.call} {BUSINESS.phoneDisplay}
-            </a>
-          </div>
-          {GOOGLE_RATING && (
-            <p className="mt-6 text-[15px] text-violet-soft">
-              <span className="tracking-[0.1em] text-violet" aria-hidden="true">
-                ★★★★★
-              </span>{" "}
-              {GOOGLE_RATING} {t.rating} · <a href={`#${a.reviews}`}>{t.readReviews}</a>
-            </p>
-          )}
+    <section className="relative isolate flex min-h-[560px] items-center justify-center overflow-hidden bg-violet-deep text-cream md:min-h-[640px] lg:h-[calc(100svh-77px)] lg:max-h-[800px]">
+      {FOTOS.portada ? (
+        <>
+          <img
+            src={imgAt(FOTOS.portada, 1800)}
+            srcSet={imgSet(FOTOS.portada)}
+            sizes="100vw"
+            alt={t.alt}
+            fetchPriority="high"
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
+          {/* Velo violeta para que el texto se lea sobre cualquier foto */}
+          <div className="absolute inset-0 -z-10 bg-[#2A2346]/45" aria-hidden="true" />
+        </>
+      ) : (
+        <span className="absolute bottom-4 right-5 text-[11px] uppercase tracking-[0.16em] text-cream/45">{t.pending}</span>
+      )}
+      <div className="wrap flex max-w-[860px] flex-col items-center py-20 text-center">
+        <h1 className="caps text-[2.5rem] leading-[1.08] text-cream md:text-[4rem]">{t.title}</h1>
+        <p className="mt-5 max-w-[460px] text-[16px] text-cream/90">{t.text}</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <a href={waLink(WA_HELLO[lang])} className="btn-light">
+            {t.cta}
+          </a>
+          <a href={`#${a.proposals}`} className="btn text-cream/90 underline decoration-cream/40 underline-offset-[6px] hover:text-cream">
+            {t.more}
+          </a>
         </div>
-        <PhotoSlot
-          label={t.photo}
-          alt={t.photoAlt}
-          className="h-[340px] min-w-0 flex-[1_1_360px] rounded-[200px_200px_24px_24px] md:h-[460px]"
-        />
+        {GOOGLE_RATING && (
+          <p className="mt-8 text-[13px] tracking-[0.08em] text-cream/85">
+            <span aria-hidden="true">★★★★★</span> {GOOGLE_RATING} {t.rating}
+          </p>
+        )}
       </div>
     </section>
   );

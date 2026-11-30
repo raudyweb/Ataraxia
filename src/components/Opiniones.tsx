@@ -23,7 +23,7 @@ const Opiniones = () => {
   const t = usePick()(T);
   const a = useAnchors();
   return (
-    <section id={a.reviews} className="bg-lavender py-20 md:py-24">
+    <section id={a.reviews} className="bg-lavender py-20 md:py-28">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -32,7 +32,7 @@ const Opiniones = () => {
             {RESENAS.length === 0 && <p className="mt-3 max-w-[520px]">{t.text}</p>}
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={GOOGLE_REVIEWS_URL} className="btn-primary" target="_blank" rel="noopener">
+            <a href={GOOGLE_REVIEWS_URL} className="btn-outline" target="_blank" rel="noopener">
               {t.all}
             </a>
             {GOOGLE_WRITE_REVIEW_URL && (
@@ -45,7 +45,7 @@ const Opiniones = () => {
         {RESENAS.length > 0 && (
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {RESENAS.map((r) => (
-              <figure key={r.name + r.text.slice(0, 12)} className="m-0 rounded-[20px] bg-cream p-7">
+              <figure key={r.name + r.text.slice(0, 12)} className="m-0 rounded-[4px] bg-cream p-7">
                 <div className="tracking-[0.1em] text-violet" aria-label="5/5">
                   ★★★★★
                 </div>

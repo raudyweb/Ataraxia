@@ -2,8 +2,8 @@ import { createContext, useContext, type ReactNode } from "react";
 
 /**
  * Idiomas de la web.
- * - Castellano sin prefijo: /            /aviso-legal
- * - Catalán con /ca:        /ca          /ca/avis-legal
+ * - Castellano sin prefijo: /     /masajes     /terapias-holisticas     /retiros-y-talleres     /aviso-legal
+ * - Catalán con /ca:        /ca   /ca/massatges /ca/terapies-holistiques /ca/recessos-i-tallers /ca/avis-legal
  *
  * Cada componente guarda sus textos en un objeto { es, ca } y usa `usePick()(textos)`.
  * TODO: revisión del catalán por una persona nativa.
@@ -16,13 +16,20 @@ export const LANG_LABEL: Record<Lang, string> = { es: "Castellano", ca: "Català
 export const LANG_SHORT: Record<Lang, string> = { es: "ES", ca: "CA" };
 export const OG_LOCALE: Record<Lang, string> = { es: "es_ES", ca: "ca_ES" };
 
-export type PageKey = "home" | "legal" | "privacy" | "cookies" | "notFound";
+export type PageKey = "home" | "masajes" | "holisticas" | "retiros" | "legal" | "privacy" | "cookies" | "notFound";
+
+/** Páginas de cada propuesta (tienen su propia página). */
+export type ServiceKey = "masajes" | "holisticas" | "retiros";
+export const SERVICES: ServiceKey[] = ["masajes", "holisticas", "retiros"];
 
 /** Páginas legales: no van al sitemap ni se indexan. */
 export const LEGAL_PAGES = ["legal", "privacy", "cookies"] as const;
 
 const SLUGS: Record<Exclude<PageKey, "notFound">, Record<Lang, string>> = {
   home: { es: "", ca: "" },
+  masajes: { es: "masajes", ca: "massatges" },
+  holisticas: { es: "terapias-holisticas", ca: "terapies-holistiques" },
+  retiros: { es: "retiros-y-talleres", ca: "recessos-i-tallers" },
   legal: { es: "aviso-legal", ca: "avis-legal" },
   privacy: { es: "politica-privacidad", ca: "politica-privacitat" },
   cookies: { es: "politica-cookies", ca: "politica-galetes" },
@@ -59,8 +66,8 @@ export const usePick = () => {
 
 /** Anclas de las secciones de la portada (traducidas). */
 export const ANCHORS = {
-  es: { therapies: "terapias", workshops: "talleres", rooms: "salas", gift: "regalo", about: "nosotros", reviews: "opiniones", visit: "horario" },
-  ca: { therapies: "terapies", workshops: "tallers", rooms: "sales", gift: "regal", about: "nosaltres", reviews: "opinions", visit: "horari" },
+  es: { proposals: "propuestas", how: "como-funciona", gift: "regalo", about: "nosotros", reviews: "opiniones", visit: "horario" },
+  ca: { proposals: "propostes", how: "com-funciona", gift: "regal", about: "nosaltres", reviews: "opinions", visit: "horari" },
 } satisfies Record<Lang, Record<string, string>>;
 
 export const useAnchors = () => ANCHORS[useLang()];
@@ -68,9 +75,11 @@ export const useAnchors = () => ANCHORS[useLang()];
 /** Textos compartidos por varias secciones. */
 export const COMMON = {
   es: {
-    therapies: "Terapias",
-    workshops: "Retiros y talleres",
-    rooms: "Alquiler de salas",
+    masajes: "Masajes",
+    holisticas: "Terapias holísticas",
+    retiros: "Retiros y talleres",
+    home: "Inicio",
+    seeMore: "Ver más",
     about: "Nosotros",
     hours: "Horario",
     book: "Pedir cita",
@@ -89,9 +98,11 @@ export const COMMON = {
     wellbeing: "Nuestras terapias son de bienestar y no sustituyen la atención médica.",
   },
   ca: {
-    therapies: "Teràpies",
-    workshops: "Recessos i tallers",
-    rooms: "Lloguer de sales",
+    masajes: "Massatges",
+    holisticas: "Teràpies holístiques",
+    retiros: "Recessos i tallers",
+    home: "Inici",
+    seeMore: "Veure més",
     about: "Nosaltres",
     hours: "Horari",
     book: "Demanar cita",

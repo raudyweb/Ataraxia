@@ -32,7 +32,7 @@ const Visita = () => {
   const lang = useLang();
   const [map, setMap] = useState(false);
   return (
-    <section id={a.visit} className="py-20 md:py-24">
+    <section id={a.visit} className="py-20 md:py-28">
       <div className="wrap flex flex-wrap gap-12">
         <div className="min-w-0 flex-[1_1_380px]">
           <p className="eyebrow">{t.eyebrow}</p>
@@ -43,7 +43,7 @@ const Visita = () => {
           <a href={BUSINESS.directions} className="btn-primary" target="_blank" rel="noopener">
             {c.directions}
           </a>
-          <div className="mt-8 h-[300px] overflow-hidden rounded-3xl border border-lavender-line">
+          <div className="mt-8 h-[300px] overflow-hidden rounded-[28px]">
             {map ? (
               <iframe
                 src={BUSINESS.mapEmbed}
@@ -67,11 +67,11 @@ const Visita = () => {
             )}
           </div>
         </div>
-        <div className="card min-w-0 flex-[1_1_380px] self-start rounded-3xl p-7">
-          <h3 className="mb-3 text-[1.9rem]">{c.hours}</h3>
+        <div className="min-w-0 flex-[1_1_380px] self-start border-t border-violet/20 pt-6">
+          <h3 className="caps mb-3 text-[1.6rem]">{c.hours}</h3>
           <dl>
             {weekRows(lang).map((r) => (
-              <div key={r.day} className="flex justify-between gap-4 border-b border-lavender-line py-2.5 last:border-b-0">
+              <div key={r.day} className="flex justify-between gap-4 border-b border-violet/15 py-3">
                 <dt>{r.day}</dt>
                 <dd className={`text-right ${r.closed ? "text-violet-muted" : ""}`}>{r.text}</dd>
               </div>

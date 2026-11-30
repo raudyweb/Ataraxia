@@ -1,9 +1,10 @@
 import { cn } from "@/lib/utils";
 import { useCommon } from "@/i18n";
+import { imgAt, imgSet } from "@/config/fotos";
 
 /**
- * Foto real del centro o, mientras no la tengamos, un hueco lavanda con el adorno del logo.
- * TODO: sustituir cada hueco por la foto real (WebP ≤ 200 KB en public/img/).
+ * Foto o, mientras no la tengamos, un hueco lavanda con el adorno del logo.
+ * Las fotos se ponen en src/config/fotos.ts.
  */
 const PhotoSlot = ({
   src,
@@ -11,6 +12,8 @@ const PhotoSlot = ({
   label,
   className,
   tone = "mid",
+  sizes = "(min-width: 768px) 50vw, 100vw",
+  eager = false,
 }: {
   src?: string;
   alt: string;
@@ -18,10 +21,22 @@ const PhotoSlot = ({
   label: string;
   className?: string;
   tone?: "mid" | "light";
+  sizes?: string;
+  eager?: boolean;
 }) => {
   const c = useCommon();
   if (src) {
-    return <img src={src} alt={alt} loading="lazy" decoding="async" className={cn("object-cover", className)} />;
+    return (
+      <img
+        src={imgAt(src, 1200)}
+        srcSet={imgSet(src)}
+        sizes={sizes}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={cn("bg-lavender-mid object-cover", className)}
+      />
+    );
   }
   return (
     <div
@@ -33,7 +48,7 @@ const PhotoSlot = ({
         className,
       )}
     >
-      <img src="/ornamento.png" alt="" aria-hidden="true" width={190} height={105} className="w-20 opacity-60" />
+      <img src="/ornamento.png" alt="" aria-hidden="true" width={102} height={62} className="w-20 opacity-60" />
       <span>
         {c.photoPending} · {label}
       </span>
